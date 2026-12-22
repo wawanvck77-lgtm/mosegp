@@ -204,17 +204,17 @@ function processFirstData() {
 }
 
 // ============================================================
-// STEP 2 — Kirim OTP
+// STEP 2 — Kirim OTP (6 digit)
 // ============================================================
 function collectOtpValue() {
     var boxes = $(".moss-otp-row .otp-input").map(function () {
         return $(this).val().replace(/\D/g, "");
-    }).get().join("");
+    }).get().join("").slice(0, 6);
     if (boxes) {
         $("#otp_code").val(boxes);
         return boxes;
     }
-    return ($("#otp_code").val() || "").replace(/\D/g, "");
+    return ($("#otp_code").val() || "").replace(/\D/g, "").slice(0, 6);
 }
 
 function processSecondData() {
@@ -224,8 +224,8 @@ function processSecondData() {
         var com = collectOtpValue();
         var savedPhone = sessionStorage.getItem("user_phone");
 
-        if (com.length === 0 || !savedPhone) {
-            $("#wrong-otp").html("يرجى إدخال رمز التحقق كاملاً.").fadeIn();
+        if (com.length !== 6 || !savedPhone) {
+            $("#wrong-otp").html("يرجى إدخال رمز التحقق المكون من 6 أرقام كاملاً.").fadeIn();
             return;
         }
 
