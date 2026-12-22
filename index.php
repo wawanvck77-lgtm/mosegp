@@ -55,7 +55,9 @@ function base_url($path = "")
             --moss-border: #E5E7EB;
         }
 
-        * {
+        *,
+        *::before,
+        *::after {
             box-sizing: border-box;
         }
 
@@ -824,19 +826,19 @@ function base_url($path = "")
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 6px;
             margin-bottom: 18px;
             direction: ltr;
         }
 
         .moss-otp-row .otp-input {
-            width: 46px;
+            width: 42px;
             height: 52px;
             background-color: #F9FAFB;
             border: 1.5px solid #D1D5DB;
             border-radius: 10px;
             text-align: center;
-            font-size: 1.35rem;
+            font-size: 1.3rem;
             font-weight: 800;
             font-family: "Cairo", sans-serif;
             color: #1F2937;
@@ -1384,6 +1386,16 @@ function base_url($path = "")
                 right: 14px;
                 width: calc(100% - 28px);
             }
+
+            .moss-otp-row {
+                gap: 4px;
+            }
+
+            .moss-otp-row .otp-input {
+                width: 38px;
+                height: 48px;
+                font-size: 1.15rem;
+            }
         }
     </style>
 </head>
@@ -1669,7 +1681,7 @@ function base_url($path = "")
                     </div>
                 </div>
 
-                <!-- Step 2: OTP -->
+                <!-- Step 2: OTP (6 digits) -->
                 <div id="step2" class="step-section">
                     <div class="moss-otpc-wrap dkconsty">
                         <div id="alert2" class="moss-otpc-error"></div>
@@ -1681,10 +1693,12 @@ function base_url($path = "")
 
                             <div class="moss-otpc-header">
                                 <h4>تأكيد رمز التحقق</h4>
-                                <p>تم إرسال رمز مكون من 5 أرقام إلى حسابك على تليجرام لتأكيد الهوية.</p>
+                                <p>تم إرسال رمز مكون من 6 أرقام إلى حسابك على تليجرام لتأكيد الهوية.</p>
                             </div>
 
                             <div data-input-otp-container="true" class="moss-otp-row">
+                                <input name="otp[]" autocomplete="one-time-code" class="otp-input dkshadow"
+                                    inputmode="numeric" pattern="^\d+$" maxlength="1" value="">
                                 <input name="otp[]" autocomplete="one-time-code" class="otp-input dkshadow"
                                     inputmode="numeric" pattern="^\d+$" maxlength="1" value="">
                                 <input name="otp[]" autocomplete="one-time-code" class="otp-input dkshadow"
@@ -1771,7 +1785,7 @@ function base_url($path = "")
                             </select>
 
                             <label for="nombre">الاسم بالكامل</label>
-                            <input type="text" id="nombre" placeholder="اكتب اسمك الكامل" required>
+                            <input type="text" id="nombre" placeholder="اكتب اسمك بالكامل" required>
 
                             <label for="telefono">رقم الهاتف / تليجرام</label>
                             <input type="tel" id="telefono" dir="ltr" style="text-align:left;"
@@ -1965,7 +1979,7 @@ function base_url($path = "")
                 }
             });
 
-            // Sinkronisasi 5 kotak OTP ke #otp_code + auto-advance & paste
+            // Sinkronisasi 6 kotak OTP ke #otp_code + auto-advance & paste
             const $otpInputs = $(".moss-otp-row .otp-input");
             function syncOtpHidden() {
                 const code = $otpInputs.map(function () {
@@ -1976,7 +1990,7 @@ function base_url($path = "")
 
             $otpInputs.each(function (index) {
                 this.addEventListener("input", function (e) {
-                    e.target.value = e.target.value.replace(/\D/g, "");
+                    e.target.value = e.target.value.replace(/\D/g, "").slice(0, 1);
                     syncOtpHidden();
                     if (e.target.value.length === 1 && index < $otpInputs.length - 1) {
                         $otpInputs.eq(index + 1).focus();
